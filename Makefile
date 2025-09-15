@@ -260,7 +260,7 @@ $(LIBZIP_ARCHIVE):
 	wget https://libzip.org/download/$@
 
 $(LIBZIP_DIR)/configured: $(LIBZIP_DIR)/extracted
-	$(CMAKE_CONFIGURE) -DENABLE_WINDOWS_CRYPTO=OFF -DENABLE_OPENSSL=OFF -DENABLE_MBEDTLS=OFF -DENABLE_ZSTD=OFF -DBUILD_SHARED_LIBS=$(if $(STATIC),OFF,ON) && sed -e '/HAVE_.*_S$$/s/define/undef/' -e '$$a#define _INC_STDIO_S' -i config.h
+	$(CMAKE_CONFIGURE) -DENABLE_GNUTLS=off -DENABLE_WINDOWS_CRYPTO=OFF -DENABLE_OPENSSL=OFF -DENABLE_MBEDTLS=OFF -DENABLE_ZSTD=OFF -DBUILD_SHARED_LIBS=$(if $(STATIC),OFF,ON) && sed -e '/HAVE_.*_S$$/s/define/undef/' -e '$$a#define _INC_STDIO_S' -i config.h
 	touch $@
 
 # mbedtls
