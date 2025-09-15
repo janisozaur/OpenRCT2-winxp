@@ -203,7 +203,7 @@ $(GMP_DIR)/configured: $(GMP_DIR)/extracted
 # libiconv
 
 $(LIBICONV_ARCHIVE):
-	wget https://ftp.gnu.org/pub/gnu/libiconv/$@
+	wget https://mirror.freedif.org/GNU/libiconv/$@
 
 $(LIBICONV_DIR)/configured: $(LIBICONV_DIR)/extracted
 	$(AUTOTOOLS_CONFIGURE) --enable-static
