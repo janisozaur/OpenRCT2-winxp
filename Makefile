@@ -71,7 +71,7 @@ LIBZIP_ARCHIVE := $(LIBZIP_DIR).tar.gz
 
 MBEDTLS_VERSION := 3.6.4
 MBEDTLS_DIR     := mbedtls-$(MBEDTLS_VERSION)
-MBEDTLS_ARCHIVE := $(MBEDTLS_DIR).tar.gz
+MBEDTLS_ARCHIVE := $(MBEDTLS_DIR).tar.bz2
 
 OPENRCT2_DIR     := OpenRCT2
 OPENRCT2_VERSION := 0.4.26
@@ -266,7 +266,7 @@ $(LIBZIP_DIR)/configured: $(LIBZIP_DIR)/extracted
 # mbedtls
 
 $(MBEDTLS_ARCHIVE):
-	wget https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/v$(MBEDTLS_VERSION).tar.gz -O $@
+	wget https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-$(MBEDTLS_VERSION)/mbedtls-$(MBEDTLS_VERSION).tar.bz2 -O $@
 
 $(MBEDTLS_DIR)/extracted: $(MBEDTLS_ARCHIVE)
 	tar xvf $<
