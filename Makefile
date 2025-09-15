@@ -307,7 +307,7 @@ $(OPENSSL_ARCHIVE):
 	wget https://www.openssl.org/source/$@
 
 $(OPENSSL_DIR)/configured: $(OPENSSL_DIR)/extracted
-	mkdir -p $(@D)/_build && cd $(@D)/_build && CFLAGS="-march=i686" ../Configure mingw --prefix="$(PREFIX_DIR)" --cross-compile-prefix=i686-w64-mingw32- no-tests no-docs no-dso no-module $(if $(STATIC),no-shared,) 386 -D_WIN32_WINNT=0x501
+	mkdir -p $(@D)/_build && cd $(@D)/_build && CFLAGS="-march=i686" ../Configure mingw --prefix="$(PREFIX_DIR)" --cross-compile-prefix=i686-w64-mingw32- no-threads no-tests no-docs no-dso no-module $(if $(STATIC),no-shared,) 386 -D_WIN32_WINNT=0x501
 	touch $@
 
 # p11-kit
