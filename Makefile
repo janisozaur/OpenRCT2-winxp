@@ -347,7 +347,7 @@ $(SPEEXDSP_DIR)/configured: $(SPEEXDSP_DIR)/extracted
 # Winpthread
 
 $(WINPTHREAD_ARCHIVE):
-	wget https://newcontinuum.dl.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/$@
+	wget https://unlimited.dl.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/$@
 
 $(WINPTHREAD_DIR)/configured: $(WINPTHREAD_DIR)/extracted
 	mkdir -p $(@D)/_build && cd $(@D)/_build && ../mingw-w64-libraries/winpthreads/configure --host=i686-w64-mingw32 --prefix=$(PREFIX_DIR) CFLAGS="-I$(PREFIX_DIR)/include -D_WIN32_WINNT=0x501" LDFLAGS="-L$(PREFIX_DIR)/lib"
